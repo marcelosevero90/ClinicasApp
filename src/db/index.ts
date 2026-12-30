@@ -78,7 +78,13 @@ async function initDatabase(): Promise<AppDatabase> {
           to_regclass('clinicas.whatsapp_dispatch_logs') IS NOT NULL AS has_wa_logs,
           to_regclass('clinicas.reviews') IS NOT NULL AS has_reviews,
           to_regclass('clinicas.plans') IS NOT NULL AS has_plans,
-          (SELECT count(*)::int FROM clinicas.plans) AS plans_count
+          (SELECT count(*)::int FROM clinicas.plans) AS plans_count,
+          (
+            SELECT count(*)::int FROM clinicas.plans
+            WHERE (id = 'essencial' AND price_cents = 9990)
+               OR (id = 'profissional' AND price_cents = 19990)
+               OR (id = 'multi' AND price_cents = 23990)
+          ) AS prices_synced
       `);
       const row = check.rows[0] as
         | {
@@ -87,6 +93,7 @@ async function initDatabase(): Promise<AppDatabase> {
             has_reviews?: boolean;
             has_plans?: boolean;
             plans_count?: number;
+            prices_synced?: number;
           }
         | undefined;
       isReady = Boolean(
@@ -94,7 +101,8 @@ async function initDatabase(): Promise<AppDatabase> {
           row?.has_wa_logs &&
           row?.has_reviews &&
           row?.has_plans &&
-          (row?.plans_count ?? 0) > 0
+          (row?.plans_count ?? 0) > 0 &&
+          (row?.prices_synced ?? 0) === 3
       );
     } catch {
       isReady = false;
