@@ -175,7 +175,7 @@ export default function AdminPage() {
               {data.settings.whatsappConnected ? 'Conectado' : 'Offline'}
             </p>
             <p className="text-[11px] text-[#5d6a68]">
-              {data.settings.notifyWhatsappNumber || 'Aguardando heartbeat (porta 4546)'}
+              {data.settings.notifyWhatsappNumber || 'Aguardando heartbeat (porta 4547)'}
             </p>
           </div>
         </div>

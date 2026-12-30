@@ -11,7 +11,7 @@ const {
   fetchLatestBaileysVersion,
 } = require('@whiskeysockets/baileys');
 
-const PORT = Number(process.env.PORT || 4546);
+const PORT = Number(process.env.PORT || 4547);
 const API_URL = String(process.env.CLINICAVENDE_API_URL || '').trim();
 const API_TOKEN = String(process.env.CLINICAVENDE_API_TOKEN || '').trim();
 const AUTH_DIR = path.join(__dirname, 'auth_info');
