@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { FmsBrandBadge } from './FmsBrandBadge';
+import { FmsEcosystemPromo } from './FmsEcosystemPromo';
 
 export interface AppShellUser {
   name: string;
@@ -118,6 +119,8 @@ export function AppShell({
       </nav>
 
       <div className="p-3 border-t border-[#e5e2d9] space-y-2">
+        <FmsEcosystemPromo variant="sidebar" />
+
         <Link
           href="/planos"
           className="block rounded-xl bg-[#f7f6f2] border border-[#e5e2d9] p-3 hover:border-[#0f766e] transition"

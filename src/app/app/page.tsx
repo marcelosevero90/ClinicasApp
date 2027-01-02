@@ -15,6 +15,7 @@ import { proposals, patients } from '@/db/schema';
 import { getAuthContext } from '@/lib/auth';
 import { formatCentsBRL, formatDateTimeBR, proposalStatusMeta } from '@/lib/validators';
 import { buildFollowupWhatsappDefault, buildWhatsappShareUrl } from '@/lib/notifications/whatsapp';
+import { FmsEcosystemPromo } from '@/components/FmsEcosystemPromo';
 
 export const dynamic = 'force-dynamic';
 
@@ -190,6 +191,8 @@ export default async function DashboardPage() {
           </div>
         </div>
       )}
+
+      <FmsEcosystemPromo variant="dashboard" />
     </div>
   );
 }

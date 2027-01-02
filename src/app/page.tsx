@@ -18,6 +18,7 @@ import { plans } from '@/db/schema';
 import { getAuthContext } from '@/lib/auth';
 import { BrandLogo } from '@/components/BrandLogo';
 import { FmsBrandBadge } from '@/components/FmsBrandBadge';
+import { FmsEcosystemPromo } from '@/components/FmsEcosystemPromo';
 import { PricingPlansSection } from '@/components/PricingPlansSection';
 import { SUPPORT_WHATSAPP_URL } from '@/lib/support';
 
@@ -39,6 +40,7 @@ export default async function LandingPage() {
             <a href="#como-funciona" className="hover:text-[#0f766e]">Como funciona</a>
             <a href="#recursos" className="hover:text-[#0f766e]">Recursos</a>
             <a href="#planos" className="hover:text-[#0f766e]">Planos</a>
+            <a href="#ecossistema" className="hover:text-[#0f766e]">Mais sistemas</a>
             <Link href="/demo" className="hover:text-[#0f766e]">Ver demonstração</Link>
           </nav>
           <div className="flex items-center gap-2">
@@ -207,6 +209,8 @@ export default async function LandingPage() {
             currentPlanId={ctx?.subscription?.planId ?? null}
           />
         </section>
+
+        <FmsEcosystemPromo variant="landing" />
       </main>
 
       <footer className="border-t border-[#e5e2d9] bg-white py-10">

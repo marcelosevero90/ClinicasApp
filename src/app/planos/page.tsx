@@ -7,6 +7,7 @@ import { getAuthContext } from '@/lib/auth';
 import { canAccessTestPlan, TEST_PLAN_ID } from '@/lib/billing/test-plan';
 import { BrandLogo } from '@/components/BrandLogo';
 import { PricingPlansSection } from '@/components/PricingPlansSection';
+import { FmsEcosystemPromo } from '@/components/FmsEcosystemPromo';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,6 +44,7 @@ export default async function PlanosPage() {
           currentPlanId={ctx?.subscription?.planId ?? null}
         />
       </main>
+      <FmsEcosystemPromo variant="landing" />
     </div>
   );
 }
